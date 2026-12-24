@@ -11,8 +11,25 @@ Controls an **Acer projector over RS232** (9600 8N1) with a D1 mini and a MAX323
 ![Entities in Home Assistant](docs/ha-entities.png)
 *What you get in Home Assistant – real entities from my installation (entity names in Czech).*
 
+## Hardware used
+* **Wemos D1 mini** (ESP8266), powered from a USB charger
+* **MAX3232 RS232 ↔ TTL module** with a **DB9 female** connector and a 4-pin header `VCC RXD TXD GND`
+  (the common blue board, ~1 €; works at 3.3 V and 5 V – power it from the D1 mini **3V3**)
+* RS232 cable from the module to the projector's RS232 port
+
 ## Wiring
-D1 mini UART TX/RX → MAX3232 TTL side → projector RS232 (DB9: pin 2 RX, 3 TX, 5 GND).
+| D1 mini | MAX3232 module |
+|---|---|
+| 3V3 | VCC |
+| G | GND |
+| D4 (GPIO2) – UART TX | TXD * |
+| D1 (GPIO5) – UART RX | RXD * |
+
+MAX3232 DB9 → projector RS232 (DB9: pin 2 RX, 3 TX, 5 GND).
+
+\* The TXD/RXD labels on these cheap modules are not consistent between makers – if the projector doesn't answer,
+just **swap TX and RX** (nothing gets damaged). If it still doesn't answer, use a null-modem cable/adapter between
+the module and the projector.
 
 ## Commands used (Acer RS232 protocol)
 | Command | Meaning |
