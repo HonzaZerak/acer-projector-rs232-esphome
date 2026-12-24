@@ -1,6 +1,6 @@
 # Acer projector RS232 control & lamp hours (ESPHome)
 
-Controls an **Acer projector over RS232** (tested with the **Acer H6523BPD**; other Acer projectors with an RS232 port use the same commands) (9600 8N1) with a D1 mini and a MAX3232 module, and reads the **lamp state and lamp hours**.
+Controls an **Acer projector over RS232** (tested only with the **Acer H6523BPD** – other Acer projectors with RS232 may use the same commands, but this is not verified) (9600 8N1) with a D1 mini and a MAX3232 module, and reads the **lamp state and lamp hours**.
 
 > ☕ **Like it? Support the project:** [ko-fi.com/honza26255](https://ko-fi.com/honza26255) ☕ – thank you!
 
