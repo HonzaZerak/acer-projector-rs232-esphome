@@ -38,6 +38,16 @@ the module and the projector.
 | `* 0 Lamp\r` | lamp hours |
 | `* 0 IR 001\r` / `* 0 IR 002\r` | power on / off |
 
+## Code
+The complete ESPHome firmware is in **[`acer-projector.yaml`](acer-projector.yaml)**.
+
+1. In the ESPHome Device Builder (Home Assistant add-on) create a new device and replace its YAML with the content of `acer-projector.yaml`
+   (or copy the file into your `esphome/` folder).
+2. Add these keys to your ESPHome `secrets.yaml`: `wifi_ssid`, `wifi_password`, `api_encryption_key`, `ap_password`
+   (only the ones the YAML uses – look for `!secret`).
+3. Adjust the pins / sensor addresses marked in the comments, then **Install** (first time over USB, later over Wi-Fi).
+4. Home Assistant discovers the device automatically (ESPHome integration).
+
 ## More projects by ZetorX
 
 * [bosch-oven-dbus-esphome](https://github.com/HonzaZerak/bosch-oven-dbus-esphome) – Bosch Serie 8 oven without Home Connect – BSH D-Bus 2 decoded
