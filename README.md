@@ -17,6 +17,14 @@ Controls an **Acer projector over RS232** (tested only with the **Acer H6523BPD*
   (the common blue board, ~1 €; works at 3.3 V and 5 V – power it from the D1 mini **3V3**)
 * RS232 cable from the module to the projector's RS232 port
 
+**RS232 cable (DB9)** – connects the DB9 socket of the MAX3232 module to the projector's RS232 port
+(or plug the module straight into the projector if the connectors fit):
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Serial_Cable.jpg/500px-Serial_Cable.jpg" width="360" alt="DB9 serial cable">
+
+*Example of a DB9 serial cable – photo © [David Marsh](https://commons.wikimedia.org/wiki/File:Serial_Cable.jpg), CC BY 2.0.
+Check the connector genders: the cable must fit the module's DB9 on one end and the projector's RS232 port on the other.*
+
 ## Wiring
 ![Wiring schematic](docs/wiring.png)
 
