@@ -9,7 +9,7 @@ Controls an **Acer projector over RS232** (9600 8N1) with a D1 mini and a MAX323
 * Raw response text sensor for debugging
 
 ![Entities in Home Assistant](docs/ha-entities.png)
-*What you get in Home Assistant – real entities from my installation (entity names in Czech).*
+*What you get in Home Assistant – real entities and values from my installation.*
 
 ## Hardware used
 * **Wemos D1 mini** (ESP8266), powered from a USB charger
@@ -67,7 +67,3 @@ The complete ESPHome firmware is in **[`acer-projector.yaml`](acer-projector.yam
 ## License
 
 MIT – see [LICENSE](LICENSE).
-
----
-### 🇨🇿 Česky
-Ovládání projektoru Acer přes RS232 a čtení hodin lampy (D1 mini + MAX3232).

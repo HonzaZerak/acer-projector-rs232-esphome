@@ -6,7 +6,7 @@ esp8266:
   board: d1_mini
 
 logger:
-  level: DEBUG   # DEBUG už nepotřebujeme
+  level: DEBUG 
 
 api:
 
@@ -40,7 +40,7 @@ uart:
     direction: RX
 
 # ======================
-# BUFFER PRO RX
+# RX BUFFER
 # ======================
 globals:
   - id: uart_buffer
@@ -54,21 +54,21 @@ globals:
     initial_value: ""
 
 # ======================
-# TEXT SENSOR DO HA
+# TEXT SENSORS
 # ======================
 text_sensor:
   - platform: template
     id: lamp_hours_raw
-    name: "Projektor lamp hours raw"
+    name: "Projector lamp hours raw"
 
 binary_sensor:
   - platform: template
-    id: projektor_power
-    name: "Projektor stav rs232"
+    id: projector_power
+    name: "Projector state RS232"
 
 
 # ======================
-# PERIODICKÝ DOTAZ
+# PERIODIC QUERY
 # ======================
 interval:
   - interval: 20s
@@ -97,10 +97,10 @@ interval:
               for (auto & ch : line) ch = toupper(ch);
 
               if (line.find("LAMP 1") != std::string::npos) {
-                id(projektor_power).publish_state(true);
+                id(projector_power).publish_state(true);
               }
               else if (line.find("LAMP 0") != std::string::npos) {
-                id(projektor_power).publish_state(false);
+                id(projector_power).publish_state(false);
               }
               else {
                 int hours = atoi(id(uart_buffer).c_str());
@@ -118,22 +118,22 @@ interval:
 
 
 # ======================
-# OVLÁDÁNÍ PROJEKTORU
+# PROJECTOR CONTROL
 # ======================
 button:
   - platform: template
-    name: "Projektor ON"
+    name: "Projector ON"
     icon: mdi:projector
     on_press:
       - uart.write: "* 0 IR 001\r"
 
   - platform: template
-    name: "Projektor OFF"
+    name: "Projector OFF"
     icon: mdi:projector-off
     on_press:
       - uart.write: "* 0 IR 002\r"
 
   - platform: template
-    name: "TEST PWR"
+    name: "Test power query"
     on_press:
       - uart.write: "* 0 Lamp ?\r"
