@@ -18,6 +18,8 @@ Controls an **Acer projector over RS232** (tested only with the **Acer H6523BPD*
 * RS232 cable from the module to the projector's RS232 port
 
 ## Wiring
+![Wiring schematic](docs/wiring.png)
+
 | D1 mini | MAX3232 module |
 |---|---|
 | 3V3 | VCC |
@@ -47,6 +49,43 @@ The complete ESPHome firmware is in **[`acer-projector.yaml`](acer-projector.yam
    (only the ones the YAML uses – look for `!secret`).
 3. Adjust the pins / sensor addresses marked in the comments, then **Install** (first time over USB, later over Wi-Fi).
 4. Home Assistant discovers the device automatically (ESPHome integration).
+
+## Home Assistant examples
+Dashboard card (power buttons + lamp state):
+```yaml
+type: entities
+title: Projector
+entities:
+  - binary_sensor.acer_projector_lamp_state
+  - sensor.acer_projector_lamp_hours_raw
+  - button.acer_projector_power_on
+  - button.acer_projector_power_off
+```
+Switch the projector off when nobody is home:
+```yaml
+automation:
+  - alias: "Projector off when away"
+    triggers:
+      - trigger: state
+        entity_id: zone.home
+        to: "0"
+    conditions:
+      - condition: state
+        entity_id: binary_sensor.acer_projector_lamp_state
+        state: "on"
+    actions:
+      - action: button.press
+        target:
+          entity_id: button.acer_projector_power_off
+```
+
+## Troubleshooting
+* **No answer from the projector** – swap TX and RX; then try a null-modem adapter.
+* **Lamp state never changes** – check that RS232 control is enabled in the projector menu.
+
+## ⚠️ Safety & disclaimer
+* Only the RS232 port of the projector is used – nothing inside the projector is opened. **At your own risk.**
+* Not affiliated with Acer. "Acer" is a trademark of its owner, used only to describe compatibility.
 
 ## More projects by ZetorX
 

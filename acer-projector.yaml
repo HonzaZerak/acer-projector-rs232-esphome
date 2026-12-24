@@ -59,12 +59,12 @@ globals:
 text_sensor:
   - platform: template
     id: lamp_hours_raw
-    name: "Projector lamp hours raw"
+    name: "Lamp hours raw"
 
 binary_sensor:
   - platform: template
     id: projector_power
-    name: "Projector state RS232"
+    name: "Lamp state"
 
 
 # ======================
@@ -122,13 +122,13 @@ interval:
 # ======================
 button:
   - platform: template
-    name: "Projector ON"
+    name: "Power on"
     icon: mdi:projector
     on_press:
       - uart.write: "* 0 IR 001\r"
 
   - platform: template
-    name: "Projector OFF"
+    name: "Power off"
     icon: mdi:projector-off
     on_press:
       - uart.write: "* 0 IR 002\r"
